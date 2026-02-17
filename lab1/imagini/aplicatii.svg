@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+  <rect width="900" height="500" fill="#f5fff7"/>
+  <text x="450" y="70" text-anchor="middle" font-size="38" font-family="Arial" fill="#1f6b3b">Aplicații NLP</text>
+
+  <rect x="80" y="130" width="220" height="140" rx="14" fill="#ffffff" stroke="#80c69b" stroke-width="2"/>
+  <text x="190" y="195" text-anchor="middle" font-size="24" font-family="Arial" fill="#215f3a">Chatbot</text>
+  <text x="190" y="228" text-anchor="middle" font-size="18" font-family="Arial" fill="#3a6f4c">asistență virtuală</text>
+
+  <rect x="340" y="130" width="220" height="140" rx="14" fill="#ffffff" stroke="#80c69b" stroke-width="2"/>
+  <text x="450" y="195" text-anchor="middle" font-size="24" font-family="Arial" fill="#215f3a">Traducere</text>
+  <text x="450" y="228" text-anchor="middle" font-size="18" font-family="Arial" fill="#3a6f4c">automată</text>
+
+  <rect x="600" y="130" width="220" height="140" rx="14" fill="#ffffff" stroke="#80c69b" stroke-width="2"/>
+  <text x="710" y="195" text-anchor="middle" font-size="24" font-family="Arial" fill="#215f3a">Căutare</text>
+  <text x="710" y="228" text-anchor="middle" font-size="18" font-family="Arial" fill="#3a6f4c">semantică</text>
+
+  <rect x="210" y="310" width="220" height="140" rx="14" fill="#ffffff" stroke="#80c69b" stroke-width="2"/>
+  <text x="320" y="375" text-anchor="middle" font-size="24" font-family="Arial" fill="#215f3a">Moderare</text>
+  <text x="320" y="408" text-anchor="middle" font-size="18" font-family="Arial" fill="#3a6f4c">conținut online</text>
+
+  <rect x="470" y="310" width="220" height="140" rx="14" fill="#ffffff" stroke="#80c69b" stroke-width="2"/>
+  <text x="580" y="375" text-anchor="middle" font-size="24" font-family="Arial" fill="#215f3a">Rezumat</text>
+  <text x="580" y="408" text-anchor="middle" font-size="18" font-family="Arial" fill="#3a6f4c">automat de texte</text>
+</svg>

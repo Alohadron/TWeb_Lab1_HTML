@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tehnici NLP</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f7fb;
+        margin: 0;
+      }
+      .page {
+        width: 1000px;
+        margin: 20px auto;
+        border-collapse: collapse;
+        background: #fff;
+      }
+      .page td {
+        border: 1px solid #dbe3ef;
+        vertical-align: top;
+      }
+      .header {
+        background: #1f4f89;
+        color: #fff;
+        text-align: center;
+        padding: 18px;
+      }
+      .nav {
+        background: #e8f0fb;
+        padding: 10px;
+        text-align: center;
+      }
+      .nav a {
+        margin: 0 8px;
+        color: #1f4f89;
+        text-decoration: none;
+        font-weight: bold;
+      }
+      .content {
+        padding: 16px;
+      }
+      .aside {
+        width: 280px;
+        padding: 14px;
+        background: #f8fbff;
+      }
+      .footer {
+        background: #eef3fb;
+        text-align: center;
+        padding: 10px;
+      }
+      .mini-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .mini-table td,
+      .mini-table th {
+        border: 1px solid #cfd9eb;
+        padding: 8px;
+      }
+      .mini-table th {
+        background: #edf3fc;
+      }
+      img {
+        width: 100%;
+        height: auto;
+        border: 1px solid #cfd9eb;
+      }
+    </style>
+  </head>
+  <body>
+    <table class="page">
+      <tr>
+        <td colspan="2" class="header"><h1>Tehnici folosite în NLP</h1></td>
+      </tr>
+      <tr>
+        <td colspan="2" class="nav">
+          <a href="index.html">Acasă</a>
+          <a href="istorie-si-concepte.html">Istorie și concepte</a>
+          <a href="tehnici.html">Tehnici NLP</a>
+          <a href="aplicatii.html">Aplicații</a>
+          <a href="resurse.html">Resurse și MAP</a>
+        </td>
+      </tr>
+      <tr>
+        <td class="content">
+          <h3>Etape clasice</h3>
+          <ul>
+            <li>Tokenizare (împărțirea textului în cuvinte/simboluri)</li>
+            <li>Eliminarea cuvintelor foarte frecvente (stop words)</li>
+            <li>Stemming / lematizare</li>
+            <li>Vectorizarea textului (TF-IDF, embeddings)</li>
+          </ul>
+          <h3>Modele moderne</h3>
+          <p>
+            Modelele de tip Transformer (de exemplu BERT, GPT) au îmbunătățit
+            semnificativ performanța la multe sarcini NLP prin învățarea
+            contextului din propoziție.
+          </p>
+          <img src="imagini/sentiment.svg" alt="Exemplu analiză sentiment" />
+        </td>
+        <td class="aside">
+          <h3>Comparație tehnici</h3>
+          <table class="mini-table">
+            <tr>
+              <th>Tehnică</th>
+              <th>Rol</th>
+            </tr>
+            <tr>
+              <td>Tokenizare</td>
+              <td>Segmentare text</td>
+            </tr>
+            <tr>
+              <td>TF-IDF</td>
+              <td>Reprezentare numerică</td>
+            </tr>
+            <tr>
+              <td>Embeddings</td>
+              <td>Sens semantic</td>
+            </tr>
+            <tr>
+              <td>Transformer</td>
+              <td>Context pe secvențe lungi</td>
+            </tr>
+          </table>
+          <p><a href="aplicatii.html">Vezi aplicațiile practice →</a></p>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" class="footer">NLP: de la reguli la modele neurale</td>
+      </tr>
+    </table>
+  </body>
+</html>

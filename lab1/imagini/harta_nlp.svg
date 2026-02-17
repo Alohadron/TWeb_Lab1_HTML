@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+  <rect width="900" height="500" fill="#eef4ff"/>
+  <text x="450" y="62" text-anchor="middle" font-size="34" font-family="Arial" fill="#2a4d85">Hartă interactivă NLP</text>
+  <text x="450" y="95" text-anchor="middle" font-size="18" font-family="Arial" fill="#4c5f80">Apasă pe una dintre zone pentru navigare</text>
+
+  <rect x="80" y="130" width="220" height="280" rx="16" fill="#dce9ff" stroke="#789ad6" stroke-width="3"/>
+  <text x="190" y="230" text-anchor="middle" font-size="28" font-family="Arial" fill="#1d3f7b">Concepte</text>
+  <text x="190" y="270" text-anchor="middle" font-size="18" font-family="Arial" fill="#355b9a">istorie și noțiuni</text>
+
+  <rect x="340" y="130" width="220" height="280" rx="16" fill="#dff5e6" stroke="#70b68a" stroke-width="3"/>
+  <text x="450" y="230" text-anchor="middle" font-size="28" font-family="Arial" fill="#21623b">Tehnici</text>
+  <text x="450" y="270" text-anchor="middle" font-size="18" font-family="Arial" fill="#3a7b53">tokenizare, modele</text>
+
+  <rect x="600" y="130" width="220" height="280" rx="16" fill="#ffe8da" stroke="#d89b72" stroke-width="3"/>
+  <text x="710" y="230" text-anchor="middle" font-size="28" font-family="Arial" fill="#83451d">Aplicații</text>
+  <text x="710" y="270" text-anchor="middle" font-size="18" font-family="Arial" fill="#9b6037">chatbot, traducere</text>
+</svg>

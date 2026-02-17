@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+  <rect width="900" height="500" fill="#f3f6fb"/>
+  <rect x="40" y="40" width="820" height="420" rx="18" fill="#ffffff" stroke="#d7dfef" stroke-width="2"/>
+  <text x="450" y="110" text-anchor="middle" font-size="42" font-family="Arial" fill="#173b75">Procesarea Limbajului Natural</text>
+  <text x="450" y="155" text-anchor="middle" font-size="24" font-family="Arial" fill="#2b4f8f">(Natural Language Processing - NLP)</text>
+
+  <rect x="95" y="215" width="210" height="85" rx="12" fill="#dfeafe" stroke="#7ea7f2"/>
+  <text x="200" y="263" text-anchor="middle" font-size="24" font-family="Arial" fill="#1b3f7d">Date text</text>
+
+  <rect x="345" y="215" width="210" height="85" rx="12" fill="#dff7ea" stroke="#72c89b"/>
+  <text x="450" y="263" text-anchor="middle" font-size="24" font-family="Arial" fill="#1b6a45">Algoritmi NLP</text>
+
+  <rect x="595" y="215" width="210" height="85" rx="12" fill="#ffe9dc" stroke="#f0a269"/>
+  <text x="700" y="263" text-anchor="middle" font-size="24" font-family="Arial" fill="#8b4a1f">Aplicații</text>
+
+  <line x1="305" y1="257" x2="345" y2="257" stroke="#5677b8" stroke-width="4"/>
+  <polygon points="345,257 334,250 334,264" fill="#5677b8"/>
+  <line x1="555" y1="257" x2="595" y2="257" stroke="#5677b8" stroke-width="4"/>
+  <polygon points="595,257 584,250 584,264" fill="#5677b8"/>
+
+  <text x="450" y="390" text-anchor="middle" font-size="22" font-family="Arial" fill="#3d4c66">Înțelegerea și generarea limbajului uman cu ajutorul calculatoarelor</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+  <rect width="900" height="500" fill="#fff8ee"/>
+  <text x="450" y="80" text-anchor="middle" font-size="38" font-family="Arial" fill="#8a4f16">Tokenizare și preprocesare</text>
+
+  <rect x="70" y="150" width="760" height="90" rx="12" fill="#ffffff" stroke="#f0c999" stroke-width="2"/>
+  <text x="450" y="205" text-anchor="middle" font-size="28" font-family="Courier New" fill="#4d4d4d">"NLP ajută computerele să înțeleagă textul"</text>
+
+  <rect x="70" y="290" width="130" height="70" rx="10" fill="#ffe4c9" stroke="#e5a867"/>
+  <text x="135" y="333" text-anchor="middle" font-size="24" font-family="Arial" fill="#7a4515">NLP</text>
+
+  <rect x="220" y="290" width="170" height="70" rx="10" fill="#ffe4c9" stroke="#e5a867"/>
+  <text x="305" y="333" text-anchor="middle" font-size="24" font-family="Arial" fill="#7a4515">ajută</text>
+
+  <rect x="410" y="290" width="220" height="70" rx="10" fill="#ffe4c9" stroke="#e5a867"/>
+  <text x="520" y="333" text-anchor="middle" font-size="24" font-family="Arial" fill="#7a4515">computerele</text>
+
+  <rect x="650" y="290" width="180" height="70" rx="10" fill="#ffe4c9" stroke="#e5a867"/>
+  <text x="740" y="333" text-anchor="middle" font-size="24" font-family="Arial" fill="#7a4515">textul</text>
+</svg>

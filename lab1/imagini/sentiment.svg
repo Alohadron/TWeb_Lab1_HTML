@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+  <rect width="900" height="500" fill="#f2f8ff"/>
+  <text x="450" y="75" text-anchor="middle" font-size="38" font-family="Arial" fill="#1f4f89">Analiza sentimentului</text>
+
+  <line x1="120" y1="410" x2="780" y2="410" stroke="#5d6f8b" stroke-width="3"/>
+  <line x1="120" y1="120" x2="120" y2="410" stroke="#5d6f8b" stroke-width="3"/>
+
+  <rect x="180" y="320" width="120" height="90" fill="#ef6f6c"/>
+  <rect x="360" y="250" width="120" height="160" fill="#f4b860"/>
+  <rect x="540" y="170" width="120" height="240" fill="#6ec17d"/>
+
+  <text x="240" y="445" text-anchor="middle" font-size="20" font-family="Arial" fill="#334">Negativ</text>
+  <text x="420" y="445" text-anchor="middle" font-size="20" font-family="Arial" fill="#334">Neutru</text>
+  <text x="600" y="445" text-anchor="middle" font-size="20" font-family="Arial" fill="#334">Pozitiv</text>
+
+  <text x="240" y="305" text-anchor="middle" font-size="18" font-family="Arial" fill="#8f2f2d">22%</text>
+  <text x="420" y="235" text-anchor="middle" font-size="18" font-family="Arial" fill="#8f5a1f">38%</text>
+  <text x="600" y="155" text-anchor="middle" font-size="18" font-family="Arial" fill="#236a35">40%</text>
+</svg>
