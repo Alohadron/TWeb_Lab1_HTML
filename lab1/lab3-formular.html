@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucrare 3 - Formular NLP JavaScript</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .form-container {
+        background: #f8fbff;
+        border: 1px solid #dbe3ef;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #1f4f89;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 120px;
+        padding: 12px;
+        border: 1px solid #cfd9eb;
+        border-radius: 6px;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        resize: vertical;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      textarea:focus {
+        outline: none;
+        border-color: #1f4f89;
+        box-shadow: 0 0 8px rgba(31, 79, 137, 0.2);
+      }
+
+      .button-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      button {
+        padding: 12px 20px;
+        background: #1f4f89;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      button:hover {
+        background: #143557;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(31, 79, 137, 0.3);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      .results {
+        background: #fff;
+        border: 2px solid #dbe3ef;
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 20px;
+        display: none;
+      }
+
+      .results.active {
+        display: block;
+        animation: slideIn 0.3s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .result-title {
+        font-size: 18px;
+        font-weight: bold;
+        color: #1f4f89;
+        margin-bottom: 12px;
+        border-bottom: 2px solid #d9e9ff;
+        padding-bottom: 8px;
+      }
+
+      .result-content {
+        line-height: 1.8;
+        color: #1b2430;
+      }
+
+      .error {
+        background: #ffe0e0;
+        color: #c41e3a;
+        padding: 12px;
+        border-radius: 6px;
+        border-left: 4px solid #c41e3a;
+        margin-bottom: 15px;
+        display: none;
+      }
+
+      .error.show {
+        display: block;
+      }
+
+      .highlight {
+        background: #fff3cd;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-weight: bold;
+      }
+
+      .sentiment-positive {
+        color: #28a745;
+        font-weight: bold;
+      }
+
+      .sentiment-negative {
+        color: #dc3545;
+        font-weight: bold;
+      }
+
+      .sentiment-neutral {
+        color: #6c757d;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="header">
+        <h1>Lucrarea de laborator nr. 3 - JavaScript</h1>
+        <p>Formular de procesare a limbajului natural</p>
+      </div>
+
+      <div class="nav">
+        <ul class="nav-list">
+          <li><a href="index.html">Acasă</a></li>
+          <li><a href="istorie-si-concepte.html">Istorie și concepte</a></li>
+          <li><a href="tehnici.html">Tehnici NLP</a></li>
+          <li><a href="aplicatii.html">Aplicații</a></li>
+          <li><a href="resurse.html">Resurse și MAP</a></li>
+          <li><a href="lab3-formular.html">Formular NLP</a></li>
+        </ul>
+      </div>
+
+      <div class="main">
+        <div class="content">
+          <h2>Varianta 4: Formular de procesare NLP</h2>
+          <p>
+            Acest formular implementează tehnici de bază ale procesării
+            limbajului natural. Introduceți un text și selectați una dintre
+            următoarele analize:
+          </p>
+
+          <div class="form-container">
+            <div class="error" id="errorMessage"></div>
+
+            <div class="form-group">
+              <label for="inputText">Introduceți textul de analizat:</label>
+              <textarea
+                id="inputText"
+                placeholder="Scrieți aici textul pe care doriți să-l analizați..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Selectați tipul de analiză:</label>
+              <div class="button-group">
+                <button onclick="analyzeSentiment()">
+                  📊 Analizează sentiment
+                </button>
+                <button onclick="tokenize()">🔤 Tokenizare</button>
+                <button onclick="detectEntities()">🏷️ Detectează entități</button>
+                <button onclick="clearResults()">🗑️ Șterge rezultate</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="results" id="results">
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-content" id="resultContent"></div>
+          </div>
+
+          <h3>Despre aceste analize</h3>
+          <ul>
+            <li>
+              <strong>Analiză sentiment:</strong> Clasifică textul ca pozitiv,
+              negativ sau neutru pe baza cuvintelor-cheie.
+            </li>
+            <li>
+              <strong>Tokenizare:</strong> Separă textul în cuvinte individuale
+              și calculează frecvența lor.
+            </li>
+            <li>
+              <strong>Detectare entități:</strong> Identifică cuvinte-cheie
+              (entități) din text pe baza unor reguli simple.
+            </li>
+          </ul>
+        </div>
+
+        <div class="aside aside-narrow">
+          <h3>Cuprins</h3>
+          <div class="toc">
+            <ul class="toc-list">
+              <li><a href="index.html">Introducere</a></li>
+              <li><a href="istorie-si-concepte.html">Istorie și concepte</a></li>
+              <li><a href="tehnici.html">Tehnici NLP</a></li>
+              <li><a href="aplicatii.html">Aplicații NLP</a></li>
+              <li><a href="resurse.html">Resurse și MAP</a></li>
+              <li><a href="lab3-formular.html">Formular NLP</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">Student: ____________________ | Grupa: ____________</div>
+    </div>
+
+    <script src="nlp-processor.js"></script>
+  </body>
+</html>

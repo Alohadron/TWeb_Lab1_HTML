@@ -169,3 +169,39 @@ a:active {
 .mini-table tr:hover td {
   background: #f6faff;
 }
+
+/* Enhanced hover effects for improved visual feedback */
+.img-links img {
+  cursor: pointer;
+}
+
+.img-links td:hover img {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(15, 49, 87, 0.25);
+}
+
+.img-links td:hover {
+  background: #f0f8ff;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+/* Enhanced table row hover */
+.mini-table tr {
+  transition: background-color 0.2s ease;
+}
+
+/* Button-like nav links with more pronounced hover */
+.nav a {
+  user-select: none;
+}
+
+.nav a:hover {
+  box-shadow: 0 4px 12px rgba(217, 233, 255, 0.6);
+}
+
+/* Toc links hover */
+.toc-list a:hover {
+  color: #0f3157;
+  background: #d9e9ff;
+}
