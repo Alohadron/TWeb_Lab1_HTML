@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lucrare 3 - Formular NLP JavaScript</title>
+    <title>Lucrare 4 - Formular CGI</title>
     <link rel="stylesheet" href="style.css" />
     <style>
       .form-container {
@@ -49,6 +49,23 @@
         gap: 10px;
       }
 
+      .input,
+      .select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cfd9eb;
+        border-radius: 6px;
+        font-size: 14px;
+        box-sizing: border-box;
+      }
+
+      .input:focus,
+      .select:focus {
+        outline: none;
+        border-color: #1f4f89;
+        box-shadow: 0 0 8px rgba(31, 79, 137, 0.2);
+      }
+
       button {
         padding: 12px 20px;
         background: #1f4f89;
@@ -70,45 +87,6 @@
         transform: translateY(0);
       }
 
-      .results {
-        background: #fff;
-        border: 2px solid #dbe3ef;
-        border-radius: 8px;
-        padding: 20px;
-        margin-top: 20px;
-        display: none;
-      }
-
-      .results.active {
-        display: block;
-        animation: slideIn 0.3s ease;
-      }
-
-      @keyframes slideIn {
-        from {
-          opacity: 0;
-          transform: translateY(-10px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .result-title {
-        font-size: 18px;
-        font-weight: bold;
-        color: #1f4f89;
-        margin-bottom: 12px;
-        border-bottom: 2px solid #d9e9ff;
-        padding-bottom: 8px;
-      }
-
-      .result-content {
-        line-height: 1.8;
-        color: #1b2430;
-      }
-
       .error {
         background: #ffe0e0;
         color: #c41e3a;
@@ -123,34 +101,18 @@
         display: block;
       }
 
-      .highlight {
-        background: #fff3cd;
-        padding: 2px 6px;
-        border-radius: 3px;
-        font-weight: bold;
-      }
-
-      .sentiment-positive {
-        color: #28a745;
-        font-weight: bold;
-      }
-
-      .sentiment-negative {
-        color: #dc3545;
-        font-weight: bold;
-      }
-
-      .sentiment-neutral {
-        color: #6c757d;
-        font-weight: bold;
+      .hint {
+        margin: 6px 0 0;
+        font-size: 13px;
+        color: #4a6078;
       }
     </style>
   </head>
   <body>
     <div class="page">
       <div class="header">
-        <h1>Lucrarea de laborator nr. 3 - JavaScript</h1>
-        <p>Formular de procesare a limbajului natural</p>
+        <h1>Lucrarea de laborator nr. 4 - CGI</h1>
+        <p>Formular cu trimitere pe server și prelucrare CGI</p>
       </div>
 
       <div class="nav">
@@ -168,53 +130,83 @@
         <div class="content">
           <h2>Varianta 4: Formular de procesare NLP</h2>
           <p>
-            Acest formular implementează tehnici de bază ale procesării
-            limbajului natural. Introduceți un text și selectați una dintre
-            următoarele analize:
+            Completați câmpurile de mai jos. Datele vor fi transmise pe server
+            prin metoda POST, prelucrate de un script CGI și memorate într-un
+            fișier CSV.
           </p>
 
           <div class="form-container">
             <div class="error" id="errorMessage"></div>
 
-            <div class="form-group">
-              <label for="inputText">Introduceți textul de analizat:</label>
-              <textarea
-                id="inputText"
-                placeholder="Scrieți aici textul pe care doriți să-l analizați..."
-              ></textarea>
-            </div>
-
-            <div class="form-group">
-              <label>Selectați tipul de analiză:</label>
-              <div class="button-group">
-                <button onclick="analyzeSentiment()">
-                  📊 Analizează sentiment
-                </button>
-                <button onclick="tokenize()">🔤 Tokenizare</button>
-                <button onclick="detectEntities()">🏷️ Detectează entități</button>
-                <button onclick="clearResults()">🗑️ Șterge rezultate</button>
+            <form id="cgiForm" action="cgi-bin/process_form.py" method="post" novalidate>
+              <div class="form-group">
+                <label for="studentName">Nume student:</label>
+                <input
+                  class="input"
+                  type="text"
+                  id="studentName"
+                  name="student_name"
+                  placeholder="Ex: Popescu Ion"
+                  maxlength="100"
+                  required
+                />
               </div>
-            </div>
+
+              <div class="form-group">
+                <label for="email">Email:</label>
+                <input
+                  class="input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Ex: student@utm.md"
+                  maxlength="120"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="analysisType">Tip analiză solicitată:</label>
+                <select class="select" id="analysisType" name="analysis_type" required>
+                  <option value="">-- Selectați --</option>
+                  <option value="sentiment">Analiză sentiment</option>
+                  <option value="tokenizare">Tokenizare</option>
+                  <option value="entitati">Detectare entități</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="inputText">Text pentru analiză:</label>
+                <textarea
+                  id="inputText"
+                  name="input_text"
+                  placeholder="Scrieți aici textul pe care doriți să-l analizați..."
+                  maxlength="5000"
+                  required
+                ></textarea>
+                <p class="hint">Minim 10 caractere, maxim 5000.</p>
+              </div>
+
+              <div class="button-group">
+                <button type="submit">Trimite pe server (CGI)</button>
+                <button type="reset">Resetează formularul</button>
+              </div>
+            </form>
           </div>
 
-          <div class="results" id="results">
-            <div class="result-title" id="resultTitle"></div>
-            <div class="result-content" id="resultContent"></div>
-          </div>
-
-          <h3>Despre aceste analize</h3>
+          <h3>Fluxul implementat</h3>
           <ul>
             <li>
-              <strong>Analiză sentiment:</strong> Clasifică textul ca pozitiv,
-              negativ sau neutru pe baza cuvintelor-cheie.
+              <strong>1. Validare JavaScript:</strong> verifică local câmpurile
+              înainte de submit.
             </li>
             <li>
-              <strong>Tokenizare:</strong> Separă textul în cuvinte individuale
-              și calculează frecvența lor.
+              <strong>2. Script CGI:</strong> primește datele prin POST,
+              validează pe server și formează răspuns HTML.
             </li>
             <li>
-              <strong>Detectare entități:</strong> Identifică cuvinte-cheie
-              (entități) din text pe baza unor reguli simple.
+              <strong>3. Memorare în fișier:</strong> salvează fiecare trimitere
+              în fișierul data/submissions.csv.
             </li>
           </ul>
         </div>
@@ -237,6 +229,6 @@
       <div class="footer">Student: ____________________ | Grupa: ____________</div>
     </div>
 
-    <script src="nlp-processor.js"></script>
+    <script src="form-validation.js"></script>
   </body>
 </html>
