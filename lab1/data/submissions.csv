@@ -1,2 +1,7 @@
 timestamp,student_name,email,analysis_type,input_text
 2026-04-06T20:31:06,Burlacu Ion,ion.burlacu@iis.utm.md,tokenizare,buna ziua tuturor
+2026-04-07T20:22:46,Popescu Ion,student@utm.md,sentiment,Acesta este un text de test pentru laboratorul CGI.
+2026-04-07T20:24:17,Test Run,test@utm.md,tokenizare,Acesta este un test de rulare pentru CGI.
+2026-04-07T20:26:02,Burlacu Ion,alohadron2012@gmail.com,sentiment,asijsbdkjqjbssdicubwdkdcm ossbdcf
+2026-04-07T19:35:12+02:00,"Xampp Test",xampp@test.md,sentiment,"Acesta este testul AJAX prin XAMPP pentru laboratorul 5."
+2026-04-07T19:36:31+02:00,"Burlacu Ion",gyorgokrysten@gmail.com,sentiment,"Hello there, that's fucking ObeVan Kenobi"

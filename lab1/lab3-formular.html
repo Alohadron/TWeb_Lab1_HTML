@@ -101,6 +101,29 @@
         display: block;
       }
 
+      .response {
+        padding: 12px;
+        border-radius: 6px;
+        border-left: 4px solid #2d8a43;
+        margin: 15px 0;
+        display: none;
+      }
+
+      .response.show {
+        display: block;
+      }
+
+      .response.success {
+        background: #e8f7ec;
+        color: #1f5f2f;
+      }
+
+      .response.error {
+        background: #ffe0e0;
+        color: #c41e3a;
+        border-left-color: #c41e3a;
+      }
+
       .hint {
         margin: 6px 0 0;
         font-size: 13px;
@@ -123,7 +146,6 @@
           <li><a href="aplicatii.html">Aplicații</a></li>
           <li><a href="resurse.html">Resurse și MAP</a></li>
           <li><a href="lab3-formular.html">Formular NLP</a></li>
-          <li><a href="lab5-ajax.php">Lab 5 AJAX</a></li>
         </ul>
       </div>
 
@@ -138,8 +160,19 @@
 
           <div class="form-container">
             <div class="error" id="errorMessage"></div>
+            <div id="nlpResults" style="background: #f0f8ff; border-left: 4px solid #1f4f89; padding: 12px; border-radius: 6px; margin: 15px 0; display: none;">
+              <h4 style="margin: 0 0 8px 0; color: #1f4f89;">📊 Rezultate Analiză NLP:</h4>
+              <div id="nlpResultsContent" style="font-size: 14px; color: #333;"></div>
+            </div>
+            <div class="response" id="serverResponse"></div>
 
-            <form id="cgiForm" action="cgi-bin/process_form.py" method="post" novalidate>
+            <form
+              id="cgiForm"
+              action="cgi-bin/process_form.py"
+              data-ajax-endpoint="api/save_submission.php"
+              method="post"
+              novalidate
+            >
               <div class="form-group">
                 <label for="studentName">Nume student:</label>
                 <input
@@ -189,27 +222,89 @@
               </div>
 
               <div class="button-group">
-                <button type="submit">Trimite pe server (CGI)</button>
+                <button type="submit">Trimite fără reload (AJAX + PHP)</button>
                 <button type="reset">Resetează formularul</button>
               </div>
             </form>
           </div>
 
-          <h3>Fluxul implementat</h3>
+          <h3>Fluxul implementat: AJAX + NLP + PHP</h3>
+          <p>Aceasta este o integrare completă a analizei limbajului natural (NLP) cu AJAX și PHP:</p>
+          
+          <ol style="line-height: 1.8;">
+            <li>
+              <strong>🖥️ Validare client-side (JavaScript):</strong> 
+              Verifica local câmpurile (email, lungime text, etc.) înainte de orice transmisie.
+            </li>
+            <li>
+              <strong>🧠 Analiza NLP client-side (JavaScript - nlp-processor.js):</strong>
+              Textul este analizat local în browserul utilizatorului cu una din metodele:
+              <ul style="margin: 8px 0; font-size: 14px;">
+                <li><strong>Sentiment Analysis:</strong> Contorizează cuvinte pozitive/negative și determină sentiment-ul general</li>
+                <li><strong>Tokenizare:</strong> Desparte textul în cuvinte și calculează frecvența lor</li>
+                <li><strong>Detectare Entități:</strong> Extrage cuvinte-cheie importante (entități)</li>
+              </ul>
+            </li>
+            <li>
+              <strong>📊 Afișare rezultate NLP:</strong>
+              Rezultatele analizei sunt afișate imediat sub formular, înainte de transmisie.
+            </li>
+            <li>
+              <strong>📤 AJAX POST (Fetch API):</strong>
+              Datele și rezultatele NLP sunt trimise pe server prin <code>POST</code> fără reload pagine.
+              Endpoint-ul: <code>api/save_submission.php</code>
+            </li>
+            <li>
+              <strong>🔒 Validare server-side (PHP):</strong>
+              PHP validează din nou datele pe server (email, lungime, tip analiză)
+            </li>
+            <li>
+              <strong>💾 Salvare în bază de date (CSV):</strong>
+              Datele și rezultatele NLP sunt salvate permanent în <code>data/submissions.csv</code>
+              <br><small><em>Coloanele CSV sunt dinamice pe baza tipului de analiză selectat</em></small>
+            </li>
+            <li>
+              <strong>📨 Răspuns JSON:</strong>
+              PHP returnează răspuns structurat în JSON cu status și mesaj de succes/eroare
+            </li>
+            <li>
+              <strong>✅ Feedback utilizator:</strong>
+              Mesajul de răspuns este afișat în pagina, formularul se resetează.
+            </li>
+          </ol>
+
+          <h4 style="margin-top: 20px; color: #1f4f89;">🔌 Correlarea AJAX cu PHP:</h4>
+          <p><strong>AJAX (Asynchronous JavaScript and XML):</strong></p>
           <ul>
-            <li>
-              <strong>1. Validare JavaScript:</strong> verifică local câmpurile
-              înainte de submit.
-            </li>
-            <li>
-              <strong>2. Script CGI:</strong> primește datele prin POST,
-              validează pe server și formează răspuns HTML.
-            </li>
-            <li>
-              <strong>3. Memorare în fișier:</strong> salvează fiecare trimitere
-              în fișierul data/submissions.csv.
-            </li>
+            <li>Permite trimiterea datelor pe server <strong>fără reload</strong> pagine</li>
+            <li>Utilizează <code>fetch()</code> API modern (nu XMLHttpRequest)</li>
+            <li>Acceptă date din FormData și le trimite ca POST multipart</li>
+            <li>Așteaptă răspunsul server și-l procesează asincron</li>
           </ul>
+
+          <p><strong>PHP (Server-side):</strong></p>
+          <ul>
+            <li>Primește datele din <code>$_POST</code> (trimise de AJAX)</li>
+            <li>Validează datele pe server (securitate)</li>
+            <li>Procesează NLP results primite din client</li>
+            <li>Salvează datele persistent în fișier CSV</li>
+            <li>Returnează răspuns JSON (nu HTML), care AJAX-ul procesează</li>
+          </ul>
+
+          <p><strong>Fluxul complet (diagram):</strong></p>
+          <pre style="background: #f5f5f5; padding: 12px; border-radius: 6px; font-size: 12px; overflow-x: auto;">
+[User Input] → [JavaScript Validation] → [NLP Analysis] → [Display Results]
+                                                           ↓
+                                                    [AJAX Fetch POST]
+                                                           ↓
+                                                    [PHP Validation]
+                                                    [Process NLP Data]
+                                                    [Save to CSV]
+                                                           ↓
+                                                    [JSON Response]
+                                                           ↓
+                                                    [Update Page]
+          </pre>
         </div>
 
         <div class="aside aside-narrow">
@@ -222,7 +317,6 @@
               <li><a href="aplicatii.html">Aplicații NLP</a></li>
               <li><a href="resurse.html">Resurse și MAP</a></li>
               <li><a href="lab3-formular.html">Formular NLP</a></li>
-              <li><a href="lab5-ajax.php">Lab 5 AJAX</a></li>
             </ul>
           </div>
         </div>
@@ -231,6 +325,7 @@
       <div class="footer">Student: ____________________ | Grupa: ____________</div>
     </div>
 
+    <script src="nlp-processor.js"></script>
     <script src="form-validation.js"></script>
   </body>
 </html>
